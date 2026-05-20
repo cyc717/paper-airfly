@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暮冬等情书 - 忍者必须死3</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #1a1a1a;
+    --accent: #c0392b;
+    --bg: #ffffff;
+    --bg-light: #fafafa;
+    --text: #333333;
+    --text-light: #666666;
+    --border: #e8e8e8;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── 导航栏 ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+  .nav-inner {
+    max-width: 900px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-title {
+    font-size: 18px; font-weight: 700; color: var(--primary);
+    letter-spacing: 0.5px;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-light); font-size: 14px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── 区块通用 ── */
+  .section { padding: 80px 24px; }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+  .section-title {
+    font-size: 26px; font-weight: 700; color: var(--primary);
+    margin-bottom: 32px; text-align: center; letter-spacing: 1px;
+  }
+  .section-title::after {
+    content: ""; display: block;
+    width: 40px; height: 3px; background: var(--accent);
+    margin: 12px auto 0; border-radius: 2px;
+  }
+
+  /* ── 顶部横幅 ── */
+  .hero {
+    min-height: 60vh; display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, #fafafa 0%, #f0f0f0 100%);
+    padding: 120px 24px 80px;
+  }
+  .hero h1 { font-size: 42px; font-weight: 800; color: var(--primary); letter-spacing: 2px; }
+  .hero .subtitle {
+    margin-top: 12px; font-size: 16px; color: var(--text-light);
+  }
+  .hero .game-tag {
+    display: inline-block; margin-top: 20px;
+    padding: 4px 16px; border: 1px solid var(--accent);
+    color: var(--accent); font-size: 13px; border-radius: 20px;
+  }
+
+  /* ── 族员列表 ── */
+  .member-list { display: flex; flex-direction: column; gap: 20px; }
+
+  .member-card {
+    display: flex; align-items: center; gap: 24px;
+    background: var(--bg); padding: 24px;
+    border: 1px solid var(--border); border-radius: 12px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .member-card:hover {
+    box-shadow: var(--shadow); transform: translateY(-2px);
+  }
+
+  .member-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    object-fit: cover; flex-shrink: 0;
+    background: #eee;
+  }
+  /* 占位头像：显示昵称首字 */
+  .member-avatar-placeholder {
+    width: 80px; height: 80px; border-radius: 50%;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #e0e0e0, #d0d0d0);
+    color: #888; font-size: 28px; font-weight: 700;
+  }
+
+  .member-body { flex: 1; min-width: 0; }
+  .member-name {
+    font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 2px;
+  }
+  .member-role {
+    display: inline-block;
+    font-size: 12px; color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 1px 10px; border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .member-desc { font-size: 14px; color: var(--text-light); line-height: 1.7; }
+
+  /* 添加成员占位提示 */
+  .member-placeholder {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; padding: 32px;
+    border: 2px dashed var(--border); border-radius: 12px;
+    color: #ccc; font-size: 14px;
+  }
+
+  /* ── 加入方式 ── */
+  .join-box {
+    background: var(--bg-light); border: 1px solid var(--border);
+    border-radius: 12px; padding: 40px; text-align: center;
+  }
+  .join-box p { font-size: 15px; color: var(--text-light); margin-bottom: 8px; line-height: 1.8; }
+  .join-box strong { color: var(--accent); }
+
+  /* ── 页脚 ── */
+  .footer {
+    text-align: center; padding: 40px 24px;
+    color: #bbb; font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── 响应式 ── */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 30px; }
+    .nav-links { gap: 16px; }
+    .section { padding: 60px 16px; }
+    .member-card { gap: 16px; padding: 16px; }
+    .member-avatar, .member-avatar-placeholder { width: 56px; height: 56px; }
+    .member-name { font-size: 16px; }
+    .member-desc { font-size: 13px; }
+    .join-box { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ 导航栏 ═══ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-title">暮冬等情书</span>
+    <ul class="nav-links">
+      <li><a href="#intro">家族简介</a></li>
+      <li><a href="#members">族员介绍</a></li>
+      <li><a href="#join">加入方式</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══ 顶部横幅 ═══ -->
+<section class="hero">
+  <div>
+    <h1>暮冬等情书</h1>
+    <p class="subtitle">家族的每一份子，都是不可或缺的风景。</p>
+    <span class="game-tag">忍者必须死3</span>
+  </div>
+</section>
+
+<!-- ═══ 家族简介 ═══ -->
+<section id="intro" class="section">
+  <div class="section-inner">
+    <h2 class="section-title">家族简介</h2>
+    <p style="text-align:center;color:var(--text-light);max-width:600px;margin:0 auto;line-height:2;">
+      这里写家族介绍文字，介绍你们家族的创建时间、团队风格、在游戏中的成绩等等。
+      比如：暮冬等情书成立于20XX年，由一群热爱忍者必须死3的玩家创建。
+      家族氛围轻松活跃，定期组织家族战和车轮战，欢迎志同道合的朋友加入。
+    </p>
+  </div>
+</section>
+
+<!-- ═══ 族员介绍 ═══ -->
+<section id="members" class="section">
+  <div class="section-inner">
+    <h2 class="section-title">族员介绍</h2>
+    <div class="member-list">
+
+      <!-- ===== 族员 1（示例） ===== -->
+      <div class="member-card">
+        <!--
+          把 src 换成实际头像图片路径，比如 src="images/avatar1.jpg"
+          如果没有图片，用 <div> 替代 img 显示占位圆圈
+        -->
+        <img class="member-avatar" src="" alt="族长" style="display:none;">
+        <div class="member-avatar-placeholder">忍</div>
+        <div class="member-body">
+          <div class="member-name">示例族员</div>
+          <span class="member-role">族长</span>
+          <p class="member-desc">这里是该族员的个人介绍。可以写TA擅长的玩法、性格特点、在族里的外号等等。比如：资深忍3玩家，擅长竞技场高分，喜欢带新人一起打车轮战。</p>
+        </div>
+      </div>
+
+      <!-- ===== 族员 2（示例） ===== -->
+      <div class="member-card">
+        <img class="member-avatar" src="" alt="副族长" style="display:none;">
+        <div class="member-avatar-placeholder">风</div>
+        <div class="member-body">
+          <div class="member-name">示例族员2</div>
+          <span class="member-role">副族长</span>
+          <p class="member-desc">这里是该族员的个人介绍。可以写TA擅长的玩法、性格特点等等。</p>
+        </div>
+      </div>
+
+      <!-- ===== 族员 3（示例） ===== -->
+      <div class="member-card">
+        <img class="member-avatar" src="" alt="精英" style="display:none;">
+        <div class="member-avatar-placeholder">雪</div>
+        <div class="member-body">
+          <div class="member-name">示例族员3</div>
+          <span class="member-role">精英</span>
+          <p class="member-desc">这里是该族员的个人介绍。</p>
+        </div>
+      </div>
+
+      <!-- ===== 更多族员按此格式继续添加 ===== -->
+      <div class="member-placeholder">
+        <span>+ 更多族员待添加（按上方格式复制粘贴即可）</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 加入方式 ═══ -->
+<section id="join" class="section">
+  <div class="section-inner">
+    <h2 class="section-title">加入方式</h2>
+    <div class="join-box">
+      <p>游戏内搜索家族名称 <strong>暮冬等情书</strong> 申请加入</p>
+      <p>或添加族长微信/QQ：<strong>XXX</strong></p>
+      <p style="margin-top:16px;">欢迎热爱忍3、活跃常在的玩家加入我们！</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 页脚 ═══ -->
+<footer class="footer">
+  暮冬等情书 · 忍者必须死3
+</footer>
+
+</body>
+</html>
